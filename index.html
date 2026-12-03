@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Lab | Optical Fibre</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-icon">◈</span>
+        PHYSICS LAB
+    </div>
+    <div class="top-status">
+        <span class="live-dot"></span>
+        LIVE SIMULATION
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <div class="eyebrow">ENGINEERING PHYSICS / EXPERIMENT 01</div>
+        <h1>Total Internal Reflection</h1>
+        <p>
+            Investigate light propagation through a step-index
+            optical fibre using real-time ray tracing.
+        </p>
+    </section>
+
+    <section class="simulation-card">
+
+        <div class="card-heading">
+            <div>
+                <h2>Optical Fibre Laboratory</h2>
+                <p>Step-index fibre · Meridional ray model</p>
+            </div>
+            <span class="live-label">● RUNNING</span>
+        </div>
+
+        <div class="canvas-wrap">
+            <canvas id="simulation"></canvas>
+            <div class="canvas-label">RAY PROPAGATION VIEW</div>
+        </div>
+
+        <div class="legend">
+            <span><i class="legend-light"></i> Laser ray</span>
+            <span><i class="legend-core"></i> Fibre core</span>
+            <span><i class="legend-cladding"></i> Cladding</span>
+            <span><i class="legend-leak"></i> Escaped ray</span>
+        </div>
+
+    </section>
+
+    <div class="workspace">
+
+        <section class="control-card">
+            <div class="section-title">
+                <div>
+                    <h2>Experiment Controls</h2>
+                    <p>Adjust physical parameters</p>
+                </div>
+                <button id="resetBtn" class="reset-btn">↺ Reset</button>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="n1">Core refractive index (n₁)</label>
+                    <output id="n1Value">1.500</output>
+                </div>
+                <input id="n1" type="range"
+                    min="1.46" max="1.80" step="0.001" value="1.500">
+                <div class="range-labels">
+                    <span>1.46</span><span>1.80</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="n2">Cladding refractive index (n₂)</label>
+                    <output id="n2Value">1.460</output>
+                </div>
+                <input id="n2" type="range"
+                    min="1.30" max="1.60" step="0.001" value="1.460">
+                <div class="range-labels">
+                    <span>1.30</span><span>1.60</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="n0">External medium (n₀)</label>
+                    <output id="n0Value">1.000</output>
+                </div>
+                <input id="n0" type="range"
+                    min="1.000" max="1.500" step="0.001" value="1.000">
+                <div class="range-labels">
+                    <span>1.00</span><span>1.50</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="angle">External incident angle (θ₀)</label>
+                    <output id="angleValue">10°</output>
+                </div>
+                <input id="angle" type="range"
+                    min="-40" max="40" step="0.5" value="10">
+                <div class="range-labels">
+                    <span>-40°</span><span>+40°</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="offset">Launch position</label>
+                    <output id="offsetValue">0.00 mm</output>
+                </div>
+                <input id="offset" type="range"
+                    min="-0.075" max="0.075" step="0.001" value="0">
+                <div class="range-labels">
+                    <span>Lower</span><span>Upper</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="diameter">Core diameter</label>
+                    <output id="diameterValue">0.10 mm</output>
+                </div>
+                <input id="diameter" type="range"
+                    min="0.05" max="0.15" step="0.01" value="0.10">
+                <div class="range-labels">
+                    <span>0.05 mm</span><span>0.15 mm</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-heading">
+                    <label for="wavelength">Laser wavelength</label>
+                    <output id="wavelengthValue">650 nm</output>
+                </div>
+                <input id="wavelength" type="range"
+                    min="400" max="700" step="5" value="650">
+                <div class="range-labels">
+                    <span>400 nm</span><span>700 nm</span>
+                </div>
+            </div>
+
+        </section>
+
+        <aside class="results-column">
+
+            <section class="result-card">
+                <div class="result-heading">LIVE PHYSICS RESULTS</div>
+
+                <div class="result-item">
+                    <span>Critical angle</span>
+                    <strong id="critical">75.04°</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Internal ray angle</span>
+                    <strong id="internal">6.65°</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Numerical aperture</span>
+                    <strong id="na">0.344</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Acceptance angle</span>
+                    <strong id="acceptance">20.12°</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Incidence angle</span>
+                    <strong id="incidence">83.35°</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Core diameter</span>
+                    <strong id="diameterResult">0.10 mm</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Wavelength</span>
+                    <strong id="wavelengthResult">650 nm</strong>
+                </div>
+            </section>
+
+            <section class="status-card">
+                <div class="result-heading">FIBRE CONDITION</div>
+                <div id="statusIndicator" class="status-indicator">
+                    TOTAL INTERNAL REFLECTION
+                </div>
+                <p id="statusDescription">
+                    Light is guided inside the fibre through
+                    total internal reflection.
+                </p>
+            </section>
+
+            <section class="formula-card">
+                <div class="result-heading">GOVERNING EQUATION</div>
+                <div class="equation">n₁ sin θᵢ = n₂ sin θₜ</div>
+                <p>Snell's law at the core-cladding boundary.</p>
+                <div class="equation">θc = sin⁻¹(n₂ / n₁)</div>
+                <p>Critical angle for total internal reflection.</p>
+            </section>
+
+        </aside>
+    </div>
+
+    <footer>
+        PHYSICS LAB · VIRTUAL EXPERIMENTS
+        <span>Geometrical optics model</span>
+    </footer>
+
+</main>
+
+<script src="js/optical-fibre.js"></script>
+</body>
+</html>
